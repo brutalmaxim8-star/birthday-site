@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Поздравление с тортом</title>
+  <style>
+    html,body{height:100%;margin:0;display:flex;align-items:center;justify-content:center;background:#ffb6c1;overflow:hidden;font-family:Inter, sans-serif;color:white}
+    .scene{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column}
+    .cake{cursor:pointer;width:280px;height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform 1s ease, opacity 1s ease;z-index:20;position:relative}
+    .cake svg{width:100%;height:100%}
+    .cake.open{transform:translateY(-200%) scale(0.7);opacity:0}
+    .greeting-text{display:none;opacity:0;transition:opacity 1s ease;text-align:center;color:#fff;z-index:10;position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);width:90%;max-width:700px;word-wrap:break-word}
+    .greeting-text.show{display:block;opacity:1}
+    .greeting-text h1{font-size:48px;margin-bottom:20px;line-height:1.2}
+    .greeting-text p{font-size:22px;line-height:1.4}
+    .heart{position:fixed;width:20px;height:20px;background:red;transform:rotate(45deg);animation:fall linear forwards;z-index:1}
+    .heart::before,.heart::after{content:'';position:absolute;width:20px;height:20px;background:red;border-radius:50%}
+    .heart::before{top:-10px;left:0}
+    .heart::after{left:-10px;top:0}
+    @keyframes fall{
+      0%{top:-10%;opacity:1}
+      100%{top:110%;opacity:0}
+    }
+  </style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="cake" id="cake">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#fff" stroke-width="2">
+        <rect x="10" y="30" width="44" height="20" rx="3" fill="#ff6b6b"/>
+        <rect x="16" y="20" width="32" height="12" rx="2" fill="#fcd34d"/>
+        <rect x="22" y="12" width="20" height="10" rx="2" fill="#34d399"/>
+        <line x1="32" y1="2" x2="32" y2="12" stroke="#fcd34d" stroke-width="3"/>
+        <circle cx="32" cy="2" r="2" fill="#fcd34d" stroke="none"/>
+      </g>
+    </svg>
+    <p style="margin-top:8px;font-weight:600;color:#fff">Нажми на тортик 🎂</p>
+  </div>
+
+  <div class="greeting-text" id="greetingText">
+    <h1>С днём рождения Машунька!</h1>
+    <p>Желаю счастья, здоровья и множества радостных моментов в жизни. Пусть сбудутся все твои хотелки ❤️</p>
+  </div>
+</div>
+
+<script>
+  const cake=document.getElementById('cake');
+  const greetingText=document.getElementById('greetingText');
+  let heartInterval;
+
+  function startHearts(speed=400){
+    heartInterval = setInterval(createHeart, speed);
+  }
+
+  function stopHearts(){
+    clearInterval(heartInterval);
+  }
+
+  cake.addEventListener('click',()=>{
+    cake.classList.add('open');
+    stopHearts();
+    startHearts(80);
+    setTimeout(()=>{
+      greetingText.classList.add('show');
+    },1000);
+  });
+
+  document.addEventListener('keydown',(e)=>{
+    if(e.key==='Escape'){
+      cake.classList.remove('open');
+      greetingText.classList.remove('show');
+      stopHearts();
+      startHearts(400);
+    }
+  });
+
+  function createHeart(){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*100+'%';
+    heart.style.animationDuration=(3+Math.random()*3)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+
+  startHearts(400);
+</script>
+
+</body>
+</html>
